@@ -1,0 +1,13 @@
+cc,aqm,rtt_scenario,seed,link_util,jains_fairness,avg_queue_ms,p95_queue_ms,drop_rate
+reno,droptail,homogeneous_40ms,42,1.0,0.5821,81.25,90.0,0.0053
+reno,red,homogeneous_40ms,42,1.0,0.9939,16.09,30.0,0.005
+reno,codel,homogeneous_40ms,42,1.0,1.0,29.61,50.0,0.0237
+cubic,droptail,homogeneous_40ms,42,1.0,0.5684,79.2,90.0,0.0087
+cubic,red,homogeneous_40ms,42,1.0,0.9967,17.36,30.0,0.0078
+cubic,codel,homogeneous_40ms,42,1.0,1.0,11.7,20.0,0.0089
+reno,droptail,heterogeneous_20_100ms,42,1.0,0.474,76.34,90.0,0.004
+reno,red,heterogeneous_20_100ms,42,1.0,0.7962,14.81,30.0,0.0044
+reno,codel,heterogeneous_20_100ms,42,1.0,0.8068,23.53,40.0,0.0229
+cubic,droptail,heterogeneous_20_100ms,42,1.0,0.4295,78.08,90.0,0.0072
+cubic,red,heterogeneous_20_100ms,42,1.0,0.7603,16.98,30.0,0.0066
+cubic,codel,heterogeneous_20_100ms,42,1.0,0.7514,11.41,20.0,0.0079
