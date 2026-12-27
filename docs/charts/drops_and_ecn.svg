@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="380" viewBox="0 0 840 380" style="background:#080c12;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;border-radius:12px">
+  <rect x="0.5" y="0.5" width="839" height="379" rx="12" fill="#080c12" stroke="#1e293b"/>
+  <text x="30" y="34" fill="#f1f5f9" font-size="16" font-weight="700">Packet Drops vs. ECN Congestion Marking</text>
+  <text x="30" y="53" fill="#94a3b8" font-size="11.5">CoDel+ECN signals congestion explicitly via header marking instead of dropping packets</text>
+  <line x1="64" y1="324.0" x2="806" y2="324.0" stroke="#1e293b" stroke-dasharray="3,4"/>
+  <text x="54" y="328.0" fill="#94a3b8" font-size="10.5" text-anchor="end">0.00%</text>
+  <line x1="64" y1="276.4" x2="806" y2="276.4" stroke="#1e293b" stroke-dasharray="3,4"/>
+  <text x="54" y="280.4" fill="#94a3b8" font-size="10.5" text-anchor="end">0.34%</text>
+  <line x1="64" y1="228.8" x2="806" y2="228.8" stroke="#1e293b" stroke-dasharray="3,4"/>
+  <text x="54" y="232.8" fill="#94a3b8" font-size="10.5" text-anchor="end">0.68%</text>
+  <line x1="64" y1="181.2" x2="806" y2="181.2" stroke="#1e293b" stroke-dasharray="3,4"/>
+  <text x="54" y="185.2" fill="#94a3b8" font-size="10.5" text-anchor="end">1.02%</text>
+  <line x1="64" y1="133.6" x2="806" y2="133.6" stroke="#1e293b" stroke-dasharray="3,4"/>
+  <text x="54" y="137.6" fill="#94a3b8" font-size="10.5" text-anchor="end">1.36%</text>
+  <line x1="64" y1="86.0" x2="806" y2="86.0" stroke="#1e293b" stroke-dasharray="3,4"/>
+  <text x="54" y="90.0" fill="#94a3b8" font-size="10.5" text-anchor="end">1.70%</text>
+  <rect x="78.0" y="272.1" width="57.2" height="51.9" fill="#fb7185" rx="4"/>
+  <text x="106.6" y="267.1" fill="#fda4af" font-size="9.5" text-anchor="middle">0.37%</text>
+  <rect x="138.2" y="324.0" width="57.2" height="0.0" fill="#22d3ee" rx="4"/>
+  <text x="138.2" y="344" fill="#e2e8f0" font-size="11.5" font-weight="600" text-anchor="middle">DropTail</text>
+  <rect x="226.4" y="237.9" width="57.2" height="86.1" fill="#fb7185" rx="4"/>
+  <text x="255.0" y="232.9" fill="#fda4af" font-size="9.5" text-anchor="middle">0.61%</text>
+  <rect x="286.6" y="324.0" width="57.2" height="0.0" fill="#22d3ee" rx="4"/>
+  <text x="286.6" y="344" fill="#e2e8f0" font-size="11.5" font-weight="600" text-anchor="middle">RED</text>
+  <rect x="374.8" y="186.6" width="57.2" height="137.4" fill="#fb7185" rx="4"/>
+  <text x="403.4" y="181.6" fill="#fda4af" font-size="9.5" text-anchor="middle">0.98%</text>
+  <rect x="435.0" y="324.0" width="57.2" height="0.0" fill="#22d3ee" rx="4"/>
+  <text x="435.0" y="344" fill="#e2e8f0" font-size="11.5" font-weight="600" text-anchor="middle">CoDel</text>
+  <rect x="523.2" y="324.0" width="57.2" height="0.0" fill="#fb7185" rx="4"/>
+  <text x="551.8" y="319.0" fill="#fda4af" font-size="9.5" text-anchor="middle">0.00%</text>
+  <rect x="583.4" y="122.3" width="57.2" height="201.7" fill="#22d3ee" rx="4"/>
+  <text x="612.0" y="117.3" fill="#67e8f9" font-size="9.5" text-anchor="middle">1.44%</text>
+  <text x="583.4" y="344" fill="#e2e8f0" font-size="11.5" font-weight="600" text-anchor="middle">CoDel+ECN</text>
+  <rect x="671.6" y="149.0" width="57.2" height="175.0" fill="#fb7185" rx="4"/>
+  <text x="700.2" y="144.0" fill="#fda4af" font-size="9.5" text-anchor="middle">1.25%</text>
+  <rect x="731.8" y="324.0" width="57.2" height="0.0" fill="#22d3ee" rx="4"/>
+  <text x="731.8" y="344" fill="#e2e8f0" font-size="11.5" font-weight="600" text-anchor="middle">FQ-CoDel</text>
+  <rect x="64" y="62" width="12" height="12" fill="#fb7185" rx="2"/><text x="82" y="72" fill="#cbd5e1" font-size="11">Packet Drop Rate</text>
+  <rect x="214" y="62" width="12" height="12" fill="#22d3ee" rx="2"/><text x="232" y="72" fill="#cbd5e1" font-size="11">ECN Mark Rate (RFC 3168)</text>
+  <text x="435.0" y="364" fill="#94a3b8" font-size="11.5" text-anchor="middle">AQM Policy (CUBIC · Heterogeneous 20/60/100 ms RTTs · 5 seeds mean)</text>
+  <text x="18" y="205.0" fill="#94a3b8" font-size="11.5" text-anchor="middle" transform="rotate(-90 18 205.0)">Fraction of Offered Packets (%)</text>
+</svg>

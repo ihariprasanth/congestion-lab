@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="310" viewBox="0 0 840 310" style="background:#080c12;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;border-radius:12px">
+  <rect x="0.5" y="0.5" width="839" height="309" rx="12" fill="#080c12" stroke="#1e293b"/>
+  <text x="30" y="34" fill="#f1f5f9" font-size="16" font-weight="700">Kleinrock Link Power Score (Util / (Avg Delay + 1 ms))</text>
+  <text x="30" y="53" fill="#94a3b8" font-size="11.5">Higher = more throughput per millisecond of queueing delay · Heterogeneous 20/60/100 ms RTTs</text>
+  <text x="186.0" y="74" fill="#e2e8f0" font-size="11.5" font-weight="600" text-anchor="middle">DropTail</text>
+  <text x="318.0" y="74" fill="#e2e8f0" font-size="11.5" font-weight="600" text-anchor="middle">RED</text>
+  <text x="450.0" y="74" fill="#e2e8f0" font-size="11.5" font-weight="600" text-anchor="middle">CoDel</text>
+  <text x="582.0" y="74" fill="#e2e8f0" font-size="11.5" font-weight="600" text-anchor="middle">CoDel+ECN</text>
+  <text x="714.0" y="74" fill="#e2e8f0" font-size="11.5" font-weight="600" text-anchor="middle">FQ-CoDel</text>
+  <text x="106" y="117.0" fill="#e2e8f0" font-size="12" font-weight="600" text-anchor="end">RENO</text>
+  <rect x="123" y="89" width="126" height="48" rx="8" fill="rgb(20,32,48)" fill-opacity="0.82" stroke="#1e293b"/>
+  <text x="186.0" y="111" fill="#f1f5f9" font-size="12" font-weight="700" text-anchor="middle">0.012</text>
+  <text x="186.0" y="127" fill="#f1f5f9" font-size="9.5" opacity="0.85" text-anchor="middle">q=83.7ms · f=0.56</text>
+  <rect x="255" y="89" width="126" height="48" rx="8" fill="rgb(23,80,84)" fill-opacity="0.82" stroke="#1e293b"/>
+  <text x="318.0" y="111" fill="#f1f5f9" font-size="12" font-weight="700" text-anchor="middle">0.052</text>
+  <text x="318.0" y="127" fill="#f1f5f9" font-size="9.5" opacity="0.85" text-anchor="middle">q=18.3ms · f=0.75</text>
+  <rect x="387" y="89" width="126" height="48" rx="8" fill="rgb(29,155,139)" fill-opacity="0.82" stroke="#1e293b"/>
+  <text x="450.0" y="111" fill="#041216" font-size="12" font-weight="700" text-anchor="middle">0.113</text>
+  <text x="450.0" y="127" fill="#041216" font-size="9.5" opacity="0.85" text-anchor="middle">q=7.8ms · f=0.72</text>
+  <rect x="519" y="89" width="126" height="48" rx="8" fill="rgb(28,136,124)" fill-opacity="0.82" stroke="#1e293b"/>
+  <text x="582.0" y="111" fill="#041216" font-size="12" font-weight="700" text-anchor="middle">0.097</text>
+  <text x="582.0" y="127" fill="#041216" font-size="9.5" opacity="0.85" text-anchor="middle">q=9.3ms · f=0.75</text>
+  <rect x="651" y="89" width="126" height="48" rx="8" fill="rgb(34,211,180)" fill-opacity="0.82" stroke="#1e293b"/>
+  <text x="714.0" y="111" fill="#041216" font-size="12" font-weight="700" text-anchor="middle">0.158</text>
+  <text x="714.0" y="127" fill="#041216" font-size="9.5" opacity="0.85" text-anchor="middle">q=5.3ms · f=0.98</text>
+  <text x="106" y="171.0" fill="#e2e8f0" font-size="12" font-weight="600" text-anchor="end">CUBIC</text>
+  <rect x="123" y="143" width="126" height="48" rx="8" fill="rgb(20,32,48)" fill-opacity="0.82" stroke="#1e293b"/>
+  <text x="186.0" y="165" fill="#f1f5f9" font-size="12" font-weight="700" text-anchor="middle">0.012</text>
+  <text x="186.0" y="181" fill="#f1f5f9" font-size="9.5" opacity="0.85" text-anchor="middle">q=80.8ms · f=0.52</text>
+  <rect x="255" y="143" width="126" height="48" rx="8" fill="rgb(23,75,80)" fill-opacity="0.82" stroke="#1e293b"/>
+  <text x="318.0" y="165" fill="#f1f5f9" font-size="12" font-weight="700" text-anchor="middle">0.048</text>
+  <text x="318.0" y="181" fill="#f1f5f9" font-size="9.5" opacity="0.85" text-anchor="middle">q=20.0ms · f=0.80</text>
+  <rect x="387" y="143" width="126" height="48" rx="8" fill="rgb(28,146,132)" fill-opacity="0.82" stroke="#1e293b"/>
+  <text x="450.0" y="165" fill="#041216" font-size="12" font-weight="700" text-anchor="middle">0.105</text>
+  <text x="450.0" y="181" fill="#041216" font-size="9.5" opacity="0.85" text-anchor="middle">q=8.5ms · f=0.78</text>
+  <rect x="519" y="143" width="126" height="48" rx="8" fill="rgb(27,129,120)" fill-opacity="0.82" stroke="#1e293b"/>
+  <text x="582.0" y="165" fill="#f1f5f9" font-size="12" font-weight="700" text-anchor="middle">0.092</text>
+  <text x="582.0" y="181" fill="#f1f5f9" font-size="9.5" opacity="0.85" text-anchor="middle">q=9.9ms · f=0.76</text>
+  <rect x="651" y="143" width="126" height="48" rx="8" fill="rgb(31,174,153)" fill-opacity="0.82" stroke="#1e293b"/>
+  <text x="714.0" y="165" fill="#041216" font-size="12" font-weight="700" text-anchor="middle">0.128</text>
+  <text x="714.0" y="181" fill="#041216" font-size="9.5" opacity="0.85" text-anchor="middle">q=6.8ms · f=0.98</text>
+  <text x="106" y="225.0" fill="#e2e8f0" font-size="12" font-weight="600" text-anchor="end">BBR</text>
+  <rect x="123" y="197" width="126" height="48" rx="8" fill="rgb(21,45,57)" fill-opacity="0.82" stroke="#1e293b"/>
+  <text x="186.0" y="219" fill="#f1f5f9" font-size="12" font-weight="700" text-anchor="middle">0.023</text>
+  <text x="186.0" y="235" fill="#f1f5f9" font-size="9.5" opacity="0.85" text-anchor="middle">q=42.9ms · f=0.77</text>
+  <rect x="255" y="197" width="126" height="48" rx="8" fill="rgb(23,78,82)" fill-opacity="0.82" stroke="#1e293b"/>
+  <text x="318.0" y="219" fill="#f1f5f9" font-size="12" font-weight="700" text-anchor="middle">0.050</text>
+  <text x="318.0" y="235" fill="#f1f5f9" font-size="9.5" opacity="0.85" text-anchor="middle">q=19.2ms · f=1.00</text>
+  <rect x="387" y="197" width="126" height="48" rx="8" fill="rgb(22,69,75)" fill-opacity="0.82" stroke="#1e293b"/>
+  <text x="450.0" y="219" fill="#f1f5f9" font-size="12" font-weight="700" text-anchor="middle">0.043</text>
+  <text x="450.0" y="235" fill="#f1f5f9" font-size="9.5" opacity="0.85" text-anchor="middle">q=22.4ms · f=0.93</text>
+  <rect x="519" y="197" width="126" height="48" rx="8" fill="rgb(21,45,57)" fill-opacity="0.82" stroke="#1e293b"/>
+  <text x="582.0" y="219" fill="#f1f5f9" font-size="12" font-weight="700" text-anchor="middle">0.023</text>
+  <text x="582.0" y="235" fill="#f1f5f9" font-size="9.5" opacity="0.85" text-anchor="middle">q=43.0ms · f=0.77</text>
+  <rect x="651" y="197" width="126" height="48" rx="8" fill="rgb(22,65,72)" fill-opacity="0.82" stroke="#1e293b"/>
+  <text x="714.0" y="219" fill="#f1f5f9" font-size="12" font-weight="700" text-anchor="middle">0.039</text>
+  <text x="714.0" y="235" fill="#f1f5f9" font-size="9.5" opacity="0.85" text-anchor="middle">q=24.6ms · f=0.99</text>
+</svg>

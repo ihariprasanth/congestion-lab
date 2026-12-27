@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Congestion Lab v2.0 — TCP &amp; AQM Network Observatory</title>
+  <meta name="description" content="Interactive network congestion control & AQM lab comparing Reno, CUBIC, and BBR against DropTail, RED, CoDel, CoDel+ECN, and FQ-CoDel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand"><span class="brand-dot"></span>CONGESTION LAB <span class="ver">v2.0</span></div>
+      <nav class="nav">
+        <a href="#live-sim">Live Topology</a>
+        <a href="#charts">Benchmarks</a>
+        <a href="#power">Power Matrix</a>
+        <a href="#explorer">Raw Data</a>
+        <a href="https://github.com/ihariprasanth/congestion-lab" target="_blank" rel="noopener noreferrer" class="btn-outline">GitHub Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">RFC 5681 · RFC 8312 · BBR · RED · CoDel · RFC 3168 ECN · RFC 8290 FQ-CoDel</p>
+        <h1>TCP Congestion Control &amp;<br /><span class="accent">AQM Network Observatory</span></h1>
+        <p class="lead">
+          Watch live packets flow across a bottleneck link, trigger bufferbloat, flash <strong>ECN marks</strong> or
+          <strong>Tail Drops</strong>, and compare <strong>225 real multi-seed simulation runs</strong> (1 ms tick, per-packet flow ownership).
+        </p>
+        <div class="hero-pills">
+          <span class="pill">Reno</span>
+          <span class="pill">CUBIC</span>
+          <span class="pill cyan">BBR-like</span>
+          <span class="pill">DropTail</span>
+          <span class="pill">RED</span>
+          <span class="pill">CoDel</span>
+          <span class="pill cyan">CoDel+ECN</span>
+          <span class="pill emerald">FQ-CoDel</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="live-sim" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Interactive 60fps Canvas Simulator</p>
+            <h2>Live Bottleneck Topology</h2>
+          </div>
+          <p class="sec-note">Switch between <strong>DropTail</strong> and <strong>FQ-CoDel</strong> under <code>20/60/100 ms</code> RTTs to watch per-flow lanes rescue fairness and slash queue delay.</p>
+        </div>
+
+        <div class="controls card">
+          <div class="ctrl">
+            <label for="ccSelect">Congestion Control</label>
+            <select id="ccSelect">
+              <option value="cubic" selected>CUBIC (RFC 8312)</option>
+              <option value="reno">Reno (RFC 5681)</option>
+              <option value="bbr">BBR-like (Pacing)</option>
+            </select>
+          </div>
+          <div class="ctrl">
+            <label for="aqmSelect">Queue Policy (AQM)</label>
+            <select id="aqmSelect">
+              <option value="droptail">DropTail (Bufferbloat)</option>
+              <option value="red">RED (1993)</option>
+              <option value="codel">CoDel (2012)</option>
+              <option value="codel_ecn">CoDel + ECN (RFC 3168)</option>
+              <option value="fq_codel" selected>FQ-CoDel (RFC 8290)</option>
+            </select>
+          </div>
+          <div class="ctrl">
+            <label for="scenSelect">RTT Scenario</label>
+            <select id="scenSelect">
+              <option value="het" selected>Heterogeneous (20/60/100 ms)</option>
+              <option value="hom">Homogeneous (40/40/40 ms)</option>
+              <option value="mice">Elephant + Bursty Mice</option>
+            </select>
+          </div>
+          <div class="ctrl">
+            <label for="bufSlider">Buffer: <strong id="bufLabel">60</strong> pkts</label>
+            <input id="bufSlider" type="range" min="20" max="110" value="60" />
+          </div>
+          <div class="ctrl-btns">
+            <button type="button" id="btnToggle" class="btn btn-primary">Pause ❚❚</button>
+            <button type="button" id="btnReset" class="btn">Reset</button>
+          </div>
+        </div>
+
+        <div class="live-kpis">
+          <div class="kpi card"><span class="kpi-lbl">Queue Delay</span><strong id="kpiDelay" class="kpi-val">0.0 ms</strong></div>
+          <div class="kpi card"><span class="kpi-lbl">Jain’s Fairness</span><strong id="kpiFair" class="kpi-val">1.000</strong></div>
+          <div class="kpi card"><span class="kpi-lbl">Link Utilization</span><strong id="kpiUtil" class="kpi-val">0%</strong></div>
+          <div class="kpi card"><span class="kpi-lbl">Dropped Pkts</span><strong id="kpiDrops" class="kpi-val rose">0</strong></div>
+          <div class="kpi card"><span class="kpi-lbl">ECN Marked</span><strong id="kpiEcn" class="kpi-val cyan">0</strong></div>
+        </div>
+
+        <div class="canvas-grid">
+          <div class="card canvas-card">
+            <div class="canvas-head">
+              <span>Bottleneck Packet Flow &amp; Queue State</span>
+              <span class="legend-inline">
+                <i class="dot f0"></i>F0 <i class="dot f1"></i>F1 <i class="dot f2"></i>F2
+                <i class="dot drop"></i>Drop <i class="dot ecn"></i>ECN
+              </span>
+            </div>
+            <canvas id="netCanvas" width="760" height="310"></canvas>
+          </div>
+          <div class="card canvas-card">
+            <div class="canvas-head">
+              <span>Live Queue Delay Sparkline</span>
+              <span class="target-note">dashed = 5 ms CoDel target</span>
+            </div>
+            <canvas id="sparkCanvas" width="360" height="310"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="charts" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Real Multi-Seed Python Simulation (225 Runs)</p>
+            <h2>Research Benchmark Charts</h2>
+          </div>
+        </div>
+
+        <div class="tab-bar" role="tablist">
+          <button type="button" class="tab active" data-chart="delay_vs_fairness.svg" data-caption="Delay vs. Fairness Pareto frontier across all 15 CC × AQM pairs (heterogeneous 20/60/100 ms RTTs, 5 seeds mean). Ideal corner is top-left (low delay, high fairness).">Delay vs Fairness</button>
+          <button type="button" class="tab" data-chart="heterogeneous_fairness.svg" data-caption="Jain's Fairness Index across equal (40/40/40 ms) vs. 5× disparate (20/60/100 ms) RTTs under CUBIC. FQ-CoDel directly isolates flows with per-flow DRR queues.">RTT Fairness</button>
+          <button type="button" class="tab" data-chart="bufferbloat_timeseries.svg" data-caption="Live queue sojourn delay (0 → 12s, seed=42) on 20/60/100 ms RTTs. DropTail balloons near buffer capacity while CoDel, FQ-CoDel, and BBR hold delay near the floor.">Queue Time-Series</button>
+          <button type="button" class="tab" data-chart="drops_and_ecn.svg" data-caption="Packet drop rate vs. RFC 3168 ECN mark rate under CUBIC. CoDel+ECN replaces packet drops with explicit congestion markings.">Drops vs ECN</button>
+        </div>
+
+        <div class="chart-card card">
+          <img id="activeChartImg" src="./charts/delay_vs_fairness.svg" alt="Benchmark SVG chart" />
+          <p id="activeChartCaption" class="chart-caption">Delay vs. Fairness Pareto frontier across all 15 CC × AQM pairs (heterogeneous 20/60/100 ms RTTs, 5 seeds mean). Ideal corner is top-left (low delay, high fairness).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="power" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Efficiency Metric</p>
+            <h2>Kleinrock Link Power Heatmap</h2>
+          </div>
+          <p class="sec-note"><code>Power = Utilization / (Avg Queue Delay + 1 ms)</code> across all 15 combinations under heterogeneous RTTs.</p>
+        </div>
+        <div class="chart-card card">
+          <img src="./charts/power_heatmap.svg" alt="Kleinrock Power Heatmap" />
+        </div>
+      </div>
+    </section>
+
+    <section id="explorer" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Reproducible Multi-Seed Data</p>
+            <h2>Experiment Summary Explorer</h2>
+          </div>
+          <div class="filter-inline">
+            <select id="tblScenario">
+              <option value="heterogeneous_20_100ms">heterogeneous_20_100ms</option>
+              <option value="homogeneous_40ms">homogeneous_40ms</option>
+              <option value="elephant_mice">elephant_mice</option>
+            </select>
+            <select id="tblCc">
+              <option value="all">All CC</option>
+              <option value="reno">Reno</option>
+              <option value="cubic">CUBIC</option>
+              <option value="bbr">BBR</option>
+            </select>
+          </div>
+        </div>
+        <div id="summaryTableWrap" class="table-wrap card"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Built by <strong>Hariprasanth T</strong> · 225 reproducible runs (<code>src/sim.py</code>, 1 ms tick, 5 seeds) · MIT License · <a href="https://github.com/ihariprasanth/congestion-lab" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></p>
+    </div>
+  </footer>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

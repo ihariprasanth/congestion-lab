@@ -1,57 +1,88 @@
-# congestion-lab (Research Report)
+# congestion-lab v2.0
 
-**Research Question:** How do Active Queue Management policies (`DropTail` baseline, `RED`, and `CoDel`) interact with `Reno`-like and `CUBIC`-like congestion control on queueing delay, link utilization, drop rate, and Jain's fairness index under both homogeneous (`40ms`) and heterogeneous (`20/60/100ms`) RTT workloads?
+A reproducible `1 ms`-tick per-packet bottleneck queue simulator, multi-seed research benchmark (`225` runs), SVG chart generator, and **60fps interactive HTML5 Canvas network observatory** comparing:
+
+- **Congestion Control:** `Reno` (RFC 5681), `CUBIC` (RFC 8312), `BBR-like` (model-based pacing)
+- **Active Queue Management (AQM):** `DropTail`, `RED` (1993), `CoDel` (2012), `CoDel+ECN` (RFC 3168), `FQ-CoDel` (RFC 8290)
+- **Workloads:** `homogeneous_40ms`, `heterogeneous_20_100ms`, `elephant_mice`
+
+**Interactive Live Network Observatory:** https://ihariprasanth.github.io/congestion-lab/
+
+## Research Question
+
+How do modern AQMs (`CoDel`, `CoDel+ECN`, `FQ-CoDel`) and model-based pacing (`BBR-like`) compare against `DropTail`/`RED` and `Reno`/`CUBIC` across queueing delay, p99 tail latency, packet drops vs. ECN marks, link power, and Jain's fairness under equal, 5× disparate, and bursty elephant+mice workloads?
 
 ## References
 
-1. M. Allman, V. Paxson, and E. Blanton, *TCP Congestion Control*, **RFC 5681**, September 2009.
-2. I. Rhee, L. Xu, S. Ha, A. Zimmermann, L. Eggert, and R. Scheffenegger, *CUBIC for Fast Long-Distance Networks*, **RFC 8312**, February 2018.
-3. S. Floyd and V. Jacobson, *Random Early Detection Gateways for Congestion Avoidance*, **IEEE/ACM Transactions on Networking**, vol. 1, no. 4, pp. 397–413, August 1993.
-4. K. Nichols and V. Jacobson, *Controlling Queue Delay* (CoDel), **ACM Queue**, July 2012.
+1. M. Allman, V. Paxson, and E. Blanton, *TCP Congestion Control*, **RFC 5681**, 2009.
+2. I. Rhee et al., *CUBIC for Fast Long-Distance Networks*, **RFC 8312**, 2018.
+3. N. Cardwell, Y. Cheng, C. S. Gunn, S. H. Yeganeh, and V. Jacobson, *BBR: Congestion-Based Congestion Control*, **ACM Queue**, 2016.
+4. S. Floyd and V. Jacobson, *Random Early Detection Gateways for Congestion Avoidance*, **IEEE/ACM ToN**, 1993.
+5. K. Nichols and V. Jacobson, *Controlling Queue Delay (CoDel)*, **ACM Queue**, 2012.
+6. K. Ramakrishnan, S. Floyd, and D. Black, *The Addition of Explicit Congestion Notification (ECN) to IP*, **RFC 3168**, 2001.
+7. T. Hoeiland-Joergensen et al., *The Flow Queue CoDel Packet Scheduler and Active Queue Management Algorithm*, **RFC 8290**, 2018.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    F["3 Competing Flows<br/>Reno or CUBIC (cwnd/RTT)"] --> Q["Bottleneck Queue (100 pkts)<br/>DropTail / RED / CoDel"]
-    Q --> Drain["Link Drain<br/>1 pkt/ms · 20s sim · seed=42"]
-    Drain --> CSV["results/experiment_results.csv<br/>util · fairness · avg/p95 delay · drop"]
+    F["3 Flows (Reno / CUBIC / BBR)<br/>Homogeneous · 20/60/100ms · Elephant+Mice"] --> Q["Per-Packet Queue (1 ms tick)<br/>DropTail / RED / CoDel / CoDel+ECN / FQ-CoDel"]
+    Q --> Drain["Link Drain (1 pkt/ms · 12s × 5 seeds)<br/>Actual Packet Owner Notification"]
+    Drain --> CSV["results/summary_results.csv<br/>225 runs -> 5 SVG charts + Canvas UI"]
 ```
 
-## Measured Experimental Results (`seed=42`, `duration=20s`, `buffer=100 pkts`)
+## Key Experimental Charts (225 Runs, 5 Seeds Each)
 
-| RTT Scenario | CC | AQM | Link Util | Jain's Fairness | Avg Queue (ms) | p95 Queue (ms) | Drop Rate |
-| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| `homogeneous_40ms` | reno | droptail | 1.000 | 0.582 | 81.2 | 90.0 | 0.005 |
-| `homogeneous_40ms` | reno | red | 1.000 | 0.994 | 16.1 | 30.0 | 0.005 |
-| `homogeneous_40ms` | reno | codel | 1.000 | 1.000 | 29.6 | 50.0 | 0.024 |
-| `homogeneous_40ms` | cubic | droptail | 1.000 | 0.568 | 79.2 | 90.0 | 0.009 |
-| `homogeneous_40ms` | cubic | red | 1.000 | 0.997 | 17.4 | 30.0 | 0.008 |
-| `homogeneous_40ms` | cubic | codel | 1.000 | 1.000 | 11.7 | 20.0 | 0.009 |
-| `heterogeneous_20_100ms` | reno | droptail | 1.000 | 0.474 | 76.3 | 90.0 | 0.004 |
-| `heterogeneous_20_100ms` | reno | red | 1.000 | 0.796 | 14.8 | 30.0 | 0.004 |
-| `heterogeneous_20_100ms` | reno | codel | 1.000 | 0.807 | 23.5 | 40.0 | 0.023 |
-| `heterogeneous_20_100ms` | cubic | droptail | 1.000 | 0.429 | 78.1 | 90.0 | 0.007 |
-| `heterogeneous_20_100ms` | cubic | red | 1.000 | 0.760 | 17.0 | 30.0 | 0.007 |
-| `heterogeneous_20_100ms` | cubic | codel | 1.000 | 0.751 | 11.4 | 20.0 | 0.008 |
+![Delay vs Fairness Pareto Frontier](docs/charts/delay_vs_fairness.svg)
 
-## Key Findings (Including Negative Results)
+![FQ-CoDel RTT Fairness](docs/charts/heterogeneous_fairness.svg)
 
-1. **Bufferbloat reduction**: Both `RED` and `CoDel` cut average queue delay by **63–85%** vs. `DropTail` while keeping link utilization at `1.000`.
-2. **Negative finding — CoDel + Reno drop penalty**: With our simple dominant-flow drop notification, `reno + codel` incurred **4.8× higher drop rate** (`0.024` vs. `0.005`) and **higher average queue delay** (`29.6 ms` vs. `16.1 ms`) than `reno + red`, showing CoDel's aggressive `1/sqrt(count)` drop schedule can over-signal under coarse 10ms tick timing.
-3. **Negative finding — Persistent RTT unfairness**: Under heterogeneous RTTs (`20/60/100ms`), Jain's fairness drops sharply for **all** policies (`0.429–0.807`), confirming that single-queue AQM alone cannot equalize throughput across disparate RTTs without per-flow fair queueing.
+![Bufferbloat Time-Series](docs/charts/bufferbloat_timeseries.svg)
+
+![Packet Drops vs ECN Marking](docs/charts/drops_and_ecn.svg)
+
+![Kleinrock Power Heatmap](docs/charts/power_heatmap.svg)
+
+### Measured Summary — `heterogeneous_20_100ms` (`5` seeds mean, `util = 1.000`)
+
+| CC | AQM | Jain's Fairness (±95% CI) | Avg Delay (ms) | p99 Delay (ms) | Drop Rate | ECN Rate |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| reno | droptail | `0.559 ± 0.000` | `83.7` | `99.0` | `0.24%` | `0.00%` |
+| reno | red | `0.745 ± 0.059` | `18.3` | `31.6` | `0.41%` | `0.00%` |
+| reno | codel | `0.718 ± 0.000` | `7.8` | `18.0` | `0.62%` | `0.00%` |
+| reno | codel_ecn | `0.746 ± 0.000` | `9.3` | `24.0` | **`0.00%`** | `1.03%` |
+| **reno** | **fq_codel** | **`0.975 ± 0.000`** | **`5.3`** | `25.0` | `0.81%` | `0.00%` |
+| cubic | droptail | `0.518 ± 0.000` | `80.8` | `99.0` | `0.37%` | `0.00%` |
+| cubic | red | `0.804 ± 0.063` | `20.0` | `32.2` | `0.62%` | `0.00%` |
+| cubic | codel | `0.781 ± 0.000` | `8.5` | `14.0` | `0.98%` | `0.00%` |
+| cubic | codel_ecn | `0.757 ± 0.000` | `9.9` | `16.0` | **`0.00%`** | `1.44%` |
+| **cubic** | **fq_codel** | **`0.981 ± 0.000`** | **`6.8`** | `26.0` | `1.25%` | `0.00%` |
+| bbr | droptail | `0.772 ± 0.000` | `42.9` | `99.0` | `14.03%` | `0.00%` |
+| bbr | red | **`1.000 ± 0.001`** | `19.2` | `74.8` | `8.66%` | `0.00%` |
+| bbr | codel | `0.929 ± 0.000` | `22.4` | `98.0` | `10.22%` | `0.00%` |
+| bbr | codel_ecn | `0.765 ± 0.000` | `43.0` | `99.0` | `14.59%` | `4.47%` |
+| bbr | fq_codel | `0.986 ± 0.000` | `24.6` | `153.0` | `10.88%` | `0.00%` |
+
+## Key Findings (Including Honest Negative Results)
+
+1. **FQ-CoDel solves both bufferbloat and RTT unfairness:** On 5× disparate RTTs (`20/60/100 ms`), `fq_codel` lifted fairness from `0.559 → 0.975` (`reno`) and `0.518 → 0.981` (`cubic`) while cutting average delay by **91.6–93.7%** (`83.7 → 5.3 ms` for Reno, `80.8 → 6.8 ms` for CUBIC).
+2. **CoDel+ECN eliminates packet drops completely:** Under both `reno` and `cubic`, `codel_ecn` achieved **`0.00%` packet drop rate** while holding average queue delay below `10 ms` (`9.3–9.9 ms`) via RFC 3168 explicit marking (`1.03–1.44%`).
+3. **Elephant+Mice protection:** On `elephant_mice`, `cubic + fq_codel` cut average queue delay by **85.6%** (`45.41 → 6.56 ms`) with `fairness = 1.000`.
+4. **Negative finding — BBRv1-style probe aggression & loss:** Our simplified BBR model cycles `pacing_gain=1.25` and ignores ECN marks, causing **`8.66–14.59%` drop rates** and **`19.2–43.0 ms` average queue delay** (plus `153.0 ms` p99 spikes under `fq_codel`), mirroring the real-world **BBRv1 high-loss controversy** that motivated **BBRv2/v3**.
+5. **Negative finding — single-queue AQM cannot fix RTT unfairness:** Even with `1 ms` ticks and exact packet-owner notification, single-queue `red`, `codel`, and `codel_ecn` stayed stuck at `0.718–0.804` fairness under `20/60/100 ms` RTTs.
 
 ## Limitations
 
-- Simplified discrete-time (`10ms` tick) simulator rather than full packet-level ns-3/Linux TCP stacks (no SACK, delayed ACKs, RTOs, or ECN marking).
-- CoDel drops notify the highest-`cwnd` flow rather than the actual dequeued packet owner.
-- Only one bottleneck topology and one seed (`seed=42`) reported in the summary table; multi-seed confidence intervals are left as future work.
+- Discrete-time (`1 ms` tick) simulator without full Linux/ns-3 TCP SACK, RTO timers, delayed ACKs, or dynamic ACK compression.
+- `bbr` is a simplified BtlBw/RTprop pacing model rather than full RFC-draft BBRv2/v3 loss/ECN response.
+- In deterministic workloads, most policies converge to identical metrics across seeds (`ci95 = 0.000`); only randomized `RED` exhibits non-zero seed variance.
 
 ## Reproduce
 
 ```bash
 python -m unittest discover -s tests -v
-python src/sim.py
+python src/sim.py --seeds 5 --duration-ms 12000
+python scripts/generate_charts.py
 ```
 
 ## License
