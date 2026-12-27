@@ -54,6 +54,7 @@
       outFlight: [],  // animated packets flying queue -> receiver
       dropSparks: [], // visual red drop particles
       frameTick: 0,
+      trace: [],
     };
     bufLabel.textContent = String(state.bufferMax);
   };
@@ -182,6 +183,13 @@
     state.outFlight = state.outFlight.filter((p) => p.prog < 1);
     for (const d of state.dropSparks) { d.x += d.vx; d.y += d.vy; d.vy += 0.12; d.life -= 0.04; }
     state.dropSparks = state.dropSparks.filter((d) => d.life > 0);
+
+    state.trace.push({
+      sim_ms: state.t, cc: ccSelect.value, aqm: aqmSelect.value, scenario: scenSelect.value,
+      buffer_packets: state.bufferMax, queue_packets: totalQ(), delivered: state.delivered,
+      drops: state.drops, ecn_marks: state.ecns,
+    });
+    if (state.trace.length > 1800) state.trace.shift();
 
     if (state.frameTick % 2 === 0) {
       state.delayHist.push(totalQ());
@@ -393,6 +401,17 @@
     state.bufferMax = Number(bufSlider.value);
   });
   btnReset.addEventListener('click', initSim);
+  document.getElementById('btnTraceCsv').addEventListener('click', () => {
+    const blob = new Blob([window.traceCsv(state.trace)], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'congestion-live-trace.csv';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
   btnToggle.addEventListener('click', () => {
     running = !running;
     btnToggle.textContent = running ? 'Pause ❚❚' : 'Play ▶';
